@@ -1,4 +1,4 @@
-from cpu.instruction import Instruction, OpCode
+from q4_vm.runtime.cpu.instruction import Instruction, OpCode
 
 
 class Decoder:

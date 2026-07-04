@@ -1,5 +1,5 @@
-from cpu.registers import Registers
-from memory.memory import Memory
+from q4_vm.runtime.cpu.registers import Registers
+from q4_vm.runtime.memory.memory import Memory
 
 
 class CPU:

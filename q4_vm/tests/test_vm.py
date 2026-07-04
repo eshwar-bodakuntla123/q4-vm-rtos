@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from vm.vm import VirtualMachine
+from q4_vm.runtime.vm.vm import VirtualMachine
 
 
 def test_sample_program_outputs_sum() -> None:

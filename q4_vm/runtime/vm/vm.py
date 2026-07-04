@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from cpu.cpu import CPU
-from cpu.instruction import Instruction
-from vm.decoder import Decoder
-from vm.executor import Executor
-from vm.loader import Loader
+from q4_vm.runtime.cpu.cpu import CPU
+from q4_vm.runtime.cpu.instruction import Instruction
+from q4_vm.runtime.vm.decoder import Decoder
+from q4_vm.runtime.vm.executor import Executor
+from q4_vm.runtime.vm.loader import Loader
 
 
 class VirtualMachine:
