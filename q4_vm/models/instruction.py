@@ -1,13 +1,21 @@
+"""
+Instruction Model
+
+Represents an executable BTRC instruction.
+"""
+
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass
-class Codon:
+class Instruction:
     """
-    Represents a single BTRC codon.
+    Represents a compiled instruction.
     """
 
-    symbol: str                  # BBB
-    opcode: Optional[str] = None  # START
-    description: str = ""         # Starts program execution
+    codon: str
+    opcode: str
+    description: str = ""
+
+    def __str__(self) -> str:
+        return f"{self.codon} -> {self.opcode}"
