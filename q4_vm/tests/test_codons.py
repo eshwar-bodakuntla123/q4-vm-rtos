@@ -1,13 +1,13 @@
-import unittest
 import sys
 from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
-PROJECT_DIR = Path(__file__).parents[2]
-if str(PROJECT_DIR) not in sys.path:
-    sys.path.insert(0, str(PROJECT_DIR))
+import unittest
 
-from q4_vm.language.codons import CODONS
+from q4_vm.language.codons import CODONS, get_codon
 
 
 class TestCodons(unittest.TestCase):
@@ -16,18 +16,21 @@ class TestCodons(unittest.TestCase):
         self.assertEqual(len(CODONS), 64)
 
     def test_unique_codons(self):
-        self.assertEqual(len(set(CODONS)), 64)
+        values = [c.value for c in CODONS]
+        self.assertEqual(len(values), len(set(values)))
 
-    def test_each_codon_length(self):
+    def test_length(self):
         for codon in CODONS:
-            self.assertEqual(len(codon), 3)
+            self.assertEqual(len(codon.value), 3)
 
-    def test_valid_symbols(self):
-        valid = {"B", "T", "R", "C"}
+    def test_lookup(self):
+        codon = get_codon("BBB")
 
-        for codon in CODONS:
-            for symbol in codon:
-                self.assertIn(symbol, valid)
+        self.assertIsNotNone(codon)
+        self.assertEqual(codon.value, "BBB")
+
+    def test_invalid_lookup(self):
+        self.assertIsNone(get_codon("XYZ"))
 
 
 if __name__ == "__main__":
