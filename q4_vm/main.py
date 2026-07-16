@@ -17,6 +17,12 @@ AST
 Compiler
     ↓
 Intermediate Representation (IR)
+    ↓
+Bytecode Generation
+    ↓
+Program Loader
+    ↓
+Virtual Machine Execution
 """
 
 import sys
@@ -27,16 +33,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-
 from compiler.tokenizer import Tokenizer
 from compiler.validator import Validator, ValidationError
 from compiler.parser import Parser
 from compiler.compiler import Compiler
 from vm_bytecode.generator import BytecodeGenerator
-from runtime.memory.memory import Memory
-from runtime.cpu.registers import Registers
-from runtime.context.execution_context import ExecutionContext
 
+from runtime.vm.loader.loader import ProgramLoader
+from runtime.vm.virtual_machine import VirtualMachine
 
 
 def print_header():
@@ -50,7 +54,7 @@ def main():
 
     print_header()
 
-    program_path = Path("q4_vm/programs/hello.btrc")
+    program_path = Path("q4_vm/programs/inputscript.btrc")
 
     if not program_path.exists():
         print(f"Program not found: {program_path}")
@@ -67,9 +71,9 @@ def main():
     parser = Parser()
     compiler = Compiler()
     generator = BytecodeGenerator()
-    memory = Memory()
-    registers = Registers()
-    context = ExecutionContext()
+
+    loader = ProgramLoader()
+    vm = VirtualMachine()
 
     try:
 
@@ -114,56 +118,36 @@ def main():
             print(instruction)
 
         # -----------------------------------------------------
-        # Bytecode Generator
+        # Bytecode Generation
         # -----------------------------------------------------
         print("\nBytecode Generation")
         print("-" * 60)
+
         bytecode = generator.generate(ir_program)
 
         for index, instruction in enumerate(bytecode.instructions):
-            print(f"{index}   0x{instruction.opcode.value:02X}    {instruction.opcode.name}")
+            print(
+                f"{index:<4} 0x{instruction.opcode.value:02X}    {instruction.opcode.name}"
+            )
 
         # -----------------------------------------------------
-        # Memory Dump
+        # Program Loader
         # -----------------------------------------------------
-        print("\nMemory Dump (First 10 Cells)")
-        print("-" * 60)
-        # memory.reset()
-        # memory.write(0, 123)
-        for index, value in enumerate(memory.dump(0, 10)):
-            print(f"Cell {index}: {value}")
+        program = loader.load(bytecode)
 
         # -----------------------------------------------------
-        # Register Dump
+        # Virtual Machine
         # -----------------------------------------------------
-        print("\nRegister Dump")
-        print("-" * 60)
-        # registers.reset()
-        # registers.pc = 5
-        # registers.dp = 10
-        # registers.acc = 42
-        # registers.flags = 0b00001111
-        for name, value in registers.dump().items():
-            print(f"{name:8}: {value}")
+        vm.load(program)
+        vm.run()
 
-        #-----------------------------------------------------
-        # Execution Context Dump
-        #-----------------------------------------------------
-        print("\nExecution Context Dump")
-        print("-" * 60)
-        # context.reset()
-        print("Memory Size:", context.memory.size)
-        print("Registers:", context.registers.dump())
-        print("Output Buffer:", context.output_buffer)
-        
-
-        print("\nCompilation completed successfully.")
+        print("\nProgram completed successfully.")
 
     except ValidationError as e:
         print(f"\nValidation Error: {e}")
 
     except Exception as e:
-        print(f"\nUnexpected Error: {e}")
+        print(f"\nUnexpected Error: {e} {e.__traceback__.tb_lineno}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,24 @@
+| Module                           | Status    | Purpose                                                                         |
+| -------------------------------- | --------- | ------------------------------------------------------------------------------- |
+| BTRC Language                    | Completed | *(Defines the source programming language for Q4 VM)*                           |
+| Tokenizer                        | Completed | *(Splits source code into compiler-readable tokens)*                            |
+| Validator                        | Completed | *(Checks syntax and validates BTRC instructions)*                               |
+| Parser                           | Completed | *(Converts tokens into executable instruction objects)*                         |
+| Abstract Syntax Tree (AST)       | Completed | *(Represents the program in a structured format for compilation)*               |
+| Compiler                         | Completed | *(Converts the AST into an intermediate representation)*                        |
+| Intermediate Representation (IR) | Completed | *(Provides an internal representation before bytecode generation)*              |
+| Bytecode Generator               | Completed | *(Generates machine-readable opcodes for execution)*                            |
+| Virtual Memory                   | Completed | *(Provides 30,000-cell runtime memory for program data)*                        |
+| CPU Registers                    | Completed | *(Maintains CPU execution state such as PC, DP, ACC, and FLAGS)*                |
+| Execution Context                | Completed | *(Combines memory, registers, and output into a unified runtime environment)*   |
+| Instruction Executor             | Next      | *(Executes individual bytecode instructions)*                                   |
+| Execution Engine                 | Pending   | *(Fetches, decodes, and executes bytecode sequentially)*                        |
+| Virtual Machine                  | Pending   | *(Coordinates execution using memory, registers, and the execution engine)*     |
+| Program Loader                   | Pending   | *(Loads compiled bytecode into the Virtual Machine)*                            |
+| RTOS Kernel                      | Pending   | *(Manages runtime services and system resources)*                               |
+| RTOS Scheduler                   | Pending   | *(Schedules and manages multiple tasks)*                                        |
+| Static Analysis                  | Future    | *(Performs code analysis and detects lifecycle/syntax issues)*                  |
+| BTRC Translator                  | Future    | *(Converts standard text into optimized BTRC code)*                             |
+| Binary Export (.bin)             | Future    | *(Exports compiled programs as binary files)*                                   |
+| Four-State Logic Layer           | Future    | *(Implements logical B, T, R, C state execution)*                               |
+| Hardware Voltage Mapping         | Future    | *(Maps logical states to physical voltage levels for FPGA/ASIC implementation)* |

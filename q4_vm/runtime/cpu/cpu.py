@@ -12,7 +12,7 @@ class CPU:
 
     def reset(self) -> None:
         self.registers.reset()
-        self.memory.clear()
+        self.memory.reset()
         self.pc = 0
         self.halted = False
         self.output.clear()

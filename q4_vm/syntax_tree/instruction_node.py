@@ -14,3 +14,7 @@ class InstructionNode:
     """
 
     instruction: Instruction
+
+    @property
+    def opcode(self) -> str:
+        return self.instruction.opcode
